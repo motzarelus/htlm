@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesador CSV - Convertir a Mayúsculas</title>
+    <meta name="description"
+        content="Aplicación web moderna para procesar archivos CSV y convertir su contenido a mayúsculas">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)" />
+                    <path d="M12 12H28V16H12V12Z" fill="white" opacity="0.9" />
+                    <path d="M12 18H28V22H12V18Z" fill="white" opacity="0.7" />
+                    <path d="M12 24H28V28H12V24Z" fill="white" opacity="0.5" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Procesador CSV</h1>
+            </div>
+            <p class="subtitle">Convierte archivos CSV a mayúsculas con soporte completo para tildes y ñ</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="32" fill="url(#uploadGradient)" opacity="0.1" />
+                        <path d="M32 20L32 44M32 20L24 28M32 20L40 28" stroke="url(#uploadGradient)" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M44 44L20 44" stroke="url(#uploadGradient)" stroke-width="3" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="uploadGradient" x1="0" y1="0" x2="64" y2="64">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h2>Arrastra tu archivo CSV aquí</h2>
+                    <p>o haz clic para seleccionar</p>
+                    <input type="file" id="fileInput" accept=".csv" hidden>
+                    <button class="btn-primary" id="selectFileBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M10 4L6 8M10 4L14 8" stroke="white" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Seleccionar Archivo
+                    </button>
+                </div>
+            </section>
+
+            <!-- File Info Section -->
+            <section class="file-info hidden" id="fileInfo">
+                <div class="info-card">
+                    <div class="info-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <h3 id="fileName">archivo.csv</h3>
+                    </div>
+                    <div class="info-details">
+                        <div class="info-item">
+                            <span class="label">Tamaño:</span>
+                            <span class="value" id="fileSize">0 KB</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Filas:</span>
+                            <span class="value" id="rowCount">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Columnas:</span>
+                            <span class="value" id="columnCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-card">
+                    <h3>Vista Previa</h3>
+                    <div class="table-container" id="previewContainer">
+                        <table id="previewTable"></table>
+                    </div>
+                </div>
+
+                <div class="transformation-options">
+                    <h3>Selecciona el tipo de transformación</h3>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="transformMode" value="uppercase" checked>
+                            <span class="radio-custom"></span>
+                            <div class="radio-text">
+                                <strong>MAYÚSCULAS</strong>
+                                <small>Todo el texto en mayúsculas</small>
+                            </div>
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="transformMode" value="lowercase">
+                            <span class="radio-custom"></span>
+                            <div class="radio-text">
+                                <strong>minúsculas</strong>
+                                <small>Todo el texto en minúsculas</small>
+                            </div>
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="transformMode" value="titlecase">
+                            <span class="radio-custom"></span>
+                            <div class="radio-text">
+                                <strong>Capitalizar Palabras</strong>
+                                <small>Primera letra de cada palabra en mayúscula</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="cancelBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        Cancelar
+                    </button>
+                    <button class="btn-primary" id="processBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 4V16M4 10H16" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Procesar Archivo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="processing-section hidden" id="processingSection">
+                <div class="loader"></div>
+                <h3>Procesando archivo...</h3>
+                <p id="processingStatus">Convirtiendo datos a mayúsculas</p>
+            </section>
+
+            <!-- Success Section -->
+            <section class="success-section hidden" id="successSection">
+                <div class="success-animation">
+                    <svg width="80" height="80" viewBox="0 0 80 80">
+                        <circle cx="40" cy="40" r="38" fill="none" stroke="#10b981" stroke-width="4" />
+                        <path class="checkmark" d="M20 40L35 55L60 25" fill="none" stroke="#10b981" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <h3>¡Archivo procesado exitosamente!</h3>
+                <p>Tu archivo CSV ha sido convertido a mayúsculas</p>
+                <button class="btn-primary" id="downloadBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M10 16L6 12M10 16L14 12" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M4 16V18H16V16" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    Descargar Archivo
+                </button>
+                <button class="btn-secondary" id="processAnotherBtn">Procesar otro archivo</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Procesador CSV v1.0 | Hecho con ❤️</p>
+        </footer>
+    </div>
+
+    <script src="script.js?v=2.2"></script>
+</body>
+
+</html>
